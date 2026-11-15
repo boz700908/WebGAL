@@ -1,0 +1,17 @@
+/*
+ * 视觉隐藏但仍对辅助技术可见。
+ * 不能用 display: none 或 visibility: hidden —— 那会让读屏同样读不到。
+ * 也不能用零尺寸：部分读屏会忽略宽高为 0 的元素。
+ */
+.container {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

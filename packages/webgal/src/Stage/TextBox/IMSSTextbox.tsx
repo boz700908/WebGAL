@@ -215,7 +215,9 @@ export default function IMSSTextbox(props: ITextboxProps) {
   return (
     <>
       {isText && (
-        <div ref={textboxRef} className={styles.TextBox_Container}>
+        /* 视觉 DOM 对辅助技术隐藏：逐字动画把每个字符包成多层重叠的 span，
+           读屏会重复念出碎片。整句语义由 A11yLiveRegion 承担。 */
+        <div ref={textboxRef} className={styles.TextBox_Container} aria-hidden="true">
           <div
             className={
               applyStyle('TextBox_main', styles.TextBox_main) +
@@ -245,7 +247,7 @@ export default function IMSSTextbox(props: ITextboxProps) {
           >
             <div id="miniAvatar" className={applyStyle('miniAvatarContainer', styles.miniAvatarContainer)}>
               {miniAvatar !== '' && (
-                <img className={applyStyle('miniAvatarImg', styles.miniAvatarImg)} alt="miniAvatar" src={miniAvatar} />
+                <img className={applyStyle('miniAvatarImg', styles.miniAvatarImg)} alt="" src={miniAvatar} />
               )}
             </div>
             {isHasName && (

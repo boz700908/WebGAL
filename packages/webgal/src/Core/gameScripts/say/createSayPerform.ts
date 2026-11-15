@@ -11,6 +11,7 @@ import { compileSentence } from '@/Stage/TextBox/TextBox';
 import { concatTextLines } from '@/Stage/TextBox/concatTextLines';
 import { playVocal } from '../vocal';
 import { createSimulatedVocal } from './createSimulatedVocal';
+import { announceDialog } from '@/Core/a11y/dialogAnnouncer';
 
 /** 对话状态已由命令或存档确定，在创建演出时一次算好时长，不再改写正文。 */
 export function createSayPerform(sentence: ISentence): IPerform {
@@ -45,7 +46,12 @@ export function createSayPerform(sentence: ISentence): IPerform {
     performName: getRandomPerformName(),
     duration: sentenceDelay + endDelay + performSimulateVocalDelay,
     isHoldOn: false,
-    startFunction: () => simulatedVocal?.start(),
+    startFunction: () => {
+      simulatedVocal?.start();
+      // 无障碍：整句朗读。挂在这里而不是逐字 DOM 上 —— 文本与说话人来自闭包，
+      // 不会读到下一句；setTextbox hide 隐藏文本框时演出照常执行，朗读不会丢失。
+      announceDialog({ text: sentence.content, speaker: state.showName });
+    },
     stopFunction: () => {
       WebGAL.events.textSettle.emit();
       simulatedVocal?.stop();

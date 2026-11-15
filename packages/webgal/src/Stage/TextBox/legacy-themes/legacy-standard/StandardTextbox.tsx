@@ -113,8 +113,10 @@ export default function StandardTextbox(props: ITextboxProps) {
   return (
     <>
       {isText && (
+        /* 与 IMSSTextbox 一致：视觉文本对辅助技术隐藏，整句由 A11yLiveRegion 承担。 */
         <div
           id="textBoxMain"
+          aria-hidden="true"
           className={styles.TextBox_main}
           style={{
             fontFamily: font,
@@ -133,7 +135,7 @@ export default function StandardTextbox(props: ITextboxProps) {
         >
           {/* <div className={styles.nameContainer}>{stageState.showName !== ''}</div> */}
           <div id="miniAvatar" className={styles.miniAvatarContainer}>
-            {miniAvatar !== '' && <img className={styles.miniAvatarImg} alt="miniAvatar" src={miniAvatar} />}
+            {miniAvatar !== '' && <img className={styles.miniAvatarImg} alt="" src={miniAvatar} />}
           </div>
           {isHasName && (
             <div className={styles.TextBox_showName} style={{ fontSize: '170%', left: padding }}>

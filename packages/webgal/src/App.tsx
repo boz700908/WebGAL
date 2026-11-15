@@ -12,6 +12,7 @@ import Menu from '@/UI/Menu/Menu';
 import GlobalDialog from '@/UI/GlobalDialog/GlobalDialog';
 import PanicOverlay from '@/UI/PanicOverlay/PanicOverlay';
 import DevPanel from '@/UI/DevPanel/DevPanel';
+import A11yLiveRegion from '@/UI/A11y/A11yLiveRegion';
 
 export default function App() {
   useEffect(() => {
@@ -19,6 +20,7 @@ export default function App() {
   }, []);
   return (
     <div className="App">
+      <A11yLiveRegion />
       <Translation />
       <Stage />
       <BottomControlPanel />
