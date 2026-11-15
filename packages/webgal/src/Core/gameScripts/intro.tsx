@@ -6,6 +6,7 @@ import styles from '@/Stage/FullScreenPerform/fullScreenPerform.module.scss';
 import { WebGAL } from '@/Core/WebGAL';
 import useEscape from '@/hooks/useEscape';
 import { getBooleanArgByKey, getNumberArgByKey, getStringArgByKey } from '../util/getSentenceArg';
+import { announceDialog } from '@/Core/a11y/dialogAnnouncer';
 /**
  * 显示一小段黑屏演示
  * @param sentence
@@ -169,6 +170,10 @@ export const intro = (sentence: ISentence): IPerform => {
     isHoldOn: false,
     startFunction: () => {
       isBlocking = true;
+      // 无障碍：intro 是纯文字的黑屏演出，不经过 say，必须单独交给朗读通道，
+      // 否则无障碍玩家会整段跳过。文本取自同一句原文，多段用 | 分隔、按行朗读；
+      // 这里的排版标记比视觉层剥得更干净（视觉层不解析拓展语法），对朗读更合适。
+      announceDialog({ text: sentence.content });
       // 等文字按 animationDelay 展示完并经过结尾等待后，才允许继续推进。
       setBlockingStateTimeout = setTimeout(() => {
         isBlocking = false;

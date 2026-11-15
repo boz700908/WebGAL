@@ -302,6 +302,27 @@ function parseString(input: string): Segment[] {
   return result;
 }
 
+/**
+ * 取出语句中真正该念出来的文本：去掉拓展语法与注音，还原转义，按 | 分行。
+ *
+ * 与 compileSentence 共用同一套解析（拆行 + useEscape + parseString），不要在别处
+ * 另写一套正则 —— 那样必然漏掉 [正文](ruby)、style=、tips= 以及 \: \, \; \. \| 这些转义。
+ * 注音（rt）不参与朗读，否则汉字与假名会被读两遍。
+ */
+export function getPlainText(sentence: string): string {
+  if (!sentence) return '';
+  return sentence
+    .split(/(?<!\\)\|/)
+    .map((line) =>
+      parseString(useEscape(line))
+        .map((segment) =>
+          segment.type === SegmentType.Link ? (segment.value as EnhancedValue).text : String(segment.value ?? ''),
+        )
+        .join(''),
+    )
+    .join('\n');
+}
+
 interface KeyValuePair {
   key: string;
   value: string;

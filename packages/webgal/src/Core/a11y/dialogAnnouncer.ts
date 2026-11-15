@@ -9,6 +9,8 @@
  * 不会读到下一句；剧本用 setTextbox hide 隐藏文本框时演出照常执行，朗读因此不会丢失。
  */
 
+import { getPlainText } from '@/Stage/TextBox/TextBox';
+
 export const A11Y_POLITE_REGION_ID = 'webgal-a11y-dialog-live';
 
 /** 同一句在极短时间内被重复投递时跳过，避免重复朗读。 */
@@ -22,10 +24,11 @@ let lastAt = 0;
  */
 export function toSpeakableText(raw: string | null | undefined): string {
   if (!raw) return '';
-  return raw
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+  // 解析交给引擎自己的实现：拓展语法、注音、转义都由它处理，这里只做朗读需要的空白归一。
+  return getPlainText(raw)
     .replace(/\u00a0/g, ' ')
-    .replace(/\s+/g, ' ')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n{2,}/g, '\n')
     .trim();
 }
 
